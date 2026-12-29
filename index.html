@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RobloxBuddy — Daily Roblox Shorts | Funny Moments, Heists & Noob vs Pro</title>
-<meta name="description" content="RobloxBuddy brings you daily Roblox Shorts: funny moments, epic heists, noob vs pro, obby challenges and viral Roblox stories. Watch on YouTube and Facebook.">
-<meta name="keywords" content="RobloxBuddy, Roblox Shorts, Roblox funny moments, noob vs pro, Roblox obby, Roblox heist, Roblox animation, gaming shorts">
+<meta name="description" content="RobloxBuddy brings you daily Roblox Shorts: funny moments, epic heists, noob vs pro, obby challenges and viral Roblox stories. Play the Golden Egg Runner game and watch on YouTube and Facebook.">
+<meta name="keywords" content="RobloxBuddy, Roblox Shorts, Roblox funny moments, noob vs pro, Roblox obby, Roblox heist, Roblox animation, gaming shorts, Golden Egg Runner game">
 <meta property="og:title" content="RobloxBuddy — Daily Roblox Shorts">
-<meta property="og:description" content="Funny moments, epic heists, noob vs pro and obby challenges. A new Roblox Short every day!">
+<meta property="og:description" content="Funny moments, epic heists, noob vs pro and obby challenges. A new Roblox Short every day — plus play Golden Egg Runner!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://usamaosama6371-netizen.github.io/Jobnova-website/">
 <meta name="theme-color" content="#4c1d95">
@@ -16,57 +16,126 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--deep:#2e1065;--yellow:#facc15;--red:#ef4444;--muted:#ddd6fe}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(160deg,#2e1065 0%,#4c1d95 45%,#1d4ed8 100%);color:#fff;min-height:100vh;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#2e1065;color:#fff;min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(46,16,101,.72);border-bottom:1px solid rgba(255,255,255,.14)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+/* animated aurora background */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(160deg,#2e1065,#4c1d95 45%,#1d4ed8)}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:aurora 14s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:55vw;height:55vw;background:#7c3aed;top:-18vw;left:-12vw}
+.bg i:nth-child(2){width:45vw;height:45vw;background:#2563eb;bottom:-16vw;right:-10vw;animation-delay:-5s}
+.bg i:nth-child(3){width:30vw;height:30vw;background:#db2777;top:38%;left:55%;opacity:.32;animation-delay:-9s}
+@keyframes aurora{from{transform:translate(0,0) scale(1)}to{transform:translate(7vw,5vh) scale(1.18)}}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(46,16,101,.72);border-bottom:1px solid rgba(255,255,255,.14)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
 .logo .buddy{color:var(--yellow)}
-.logo svg{width:40px;height:40px}
+.logo svg{width:40px;height:40px;animation:bob 2.6s ease-in-out infinite}
 .navlinks{display:flex;gap:18px;font-weight:700;font-size:15px}
 .navlinks a:hover{color:var(--yellow)}
 @media(max-width:640px){.navlinks{display:none}}
 .hero{position:relative;text-align:center;padding:72px 0 56px}
-.block{position:absolute;border-radius:10px;background:linear-gradient(145deg,#fde047,#f59e0b);box-shadow:0 10px 24px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
-.b1{width:54px;height:54px;left:6%;top:70px}
-.b2{width:36px;height:36px;right:9%;top:110px;animation-delay:1.2s}
-.b3{width:26px;height:26px;left:16%;bottom:60px;animation-delay:2s}
-.b4{width:44px;height:44px;right:5%;bottom:110px;animation-delay:.6s}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
-@media(prefers-reduced-motion:reduce){.block,.avatar{animation:none}html{scroll-behavior:auto}}
-.avatar{width:150px;height:150px;margin:0 auto 18px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite}
-.badge{display:inline-block;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.55);color:#fde68a;font-weight:800;padding:7px 16px;border-radius:999px;font-size:14px;margin-bottom:18px}
-h1{font-size:clamp(44px,9vw,84px);font-weight:1000;line-height:1.02;text-shadow:0 6px 0 rgba(0,0,0,.25)}
-h1 .buddy{color:var(--yellow)}
-.tagline{font-size:clamp(19px,4vw,27px);font-weight:800;margin-top:14px}
-.sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:620px;margin:14px auto 0}
+.block,.star{position:absolute;pointer-events:none;will-change:transform}
+.block{border-radius:10px;background:linear-gradient(145deg,#fde047,#f59e0b);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 -6px 0 rgba(0,0,0,.18);animation:floaty 5s ease-in-out infinite}
+.star{color:#fde68a;text-shadow:0 0 14px #facc15;animation:twinkle 2.2s ease-in-out infinite}
+.b1{width:54px;height:54px;left:5%;top:64px}.b2{width:36px;height:36px;right:8%;top:104px;animation-duration:4s;animation-delay:1.2s}
+.b3{width:26px;height:26px;left:15%;bottom:56px;animation-duration:6s;animation-delay:2s}.b4{width:44px;height:44px;right:4%;bottom:104px;animation-duration:4.6s;animation-delay:.6s}
+.b5{width:20px;height:20px;left:34%;top:36px;animation-duration:3.6s;animation-delay:.9s}.b6{width:30px;height:30px;right:26%;bottom:34px;animation-duration:5.4s;animation-delay:1.7s}
+.s1{left:24%;top:120px;font-size:26px}.s2{right:20%;top:60px;font-size:20px;animation-delay:.7s}.s3{left:8%;bottom:150px;font-size:18px;animation-delay:1.3s}.s4{right:12%;bottom:180px;font-size:24px;animation-delay:.4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.avatar{width:158px;height:158px;margin:0 auto 18px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45));animation:bob 3s ease-in-out infinite}
+.avatar .eye{transform-origin:center;animation:blink 4.2s infinite}
+.avatar .arm{transform-origin:158px 150px;animation:wave 2.4s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+.badge{display:inline-block;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.55);color:#fde68a;font-weight:800;padding:7px 16px;border-radius:999px;font-size:14px;margin-bottom:18px;animation:pulseGlow 2s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.45)}50%{box-shadow:0 0 22px 4px rgba(250,204,21,.45)}}
+h1{font-size:clamp(46px,9.5vw,88px);font-weight:1000;line-height:1.02;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+h1 .w{display:inline-block;opacity:0;transform:translateY(34px) rotate(-3deg);animation:wordIn .7s cubic-bezier(.2,1.6,.4,1) forwards}
+h1 .w2{animation-delay:.18s}
+@keyframes wordIn{to{opacity:1;transform:none}}
+h1 .buddy{background:linear-gradient(100deg,#facc15 20%,#fff7cc 40%,#f59e0b 60%,#facc15 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.6s linear infinite;filter:drop-shadow(0 4px 10px rgba(250,204,21,.35))}
+@keyframes shine{to{background-position:-220% 0}}
+.tagline{font-size:clamp(19px,4vw,27px);font-weight:800;margin-top:14px;animation:fadeUp .8s .35s both}
+.sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:620px;margin:14px auto 0;animation:fadeUp .8s .5s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:17px;padding:15px 28px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s ease}
-.btn:hover{transform:translateY(-3px) scale(1.02)}
-.btn-yt{background:var(--red);color:#fff}
-.btn-fb{background:#1877f2;color:#fff}
-section{padding:52px 0}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:17px;padding:15px 28px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s ease;animation:btnBounce 2.4s ease-in-out infinite}
+.btn:nth-child(2){animation-delay:1.2s}
+@keyframes btnBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.btn:hover{transform:translateY(-4px) scale(1.04);animation-play-state:paused}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:btnShine 3s ease-in-out infinite}
+@keyframes btnShine{0%,60%{left:-80%}100%{left:130%}}
+.btn-yt{background:linear-gradient(145deg,#f87171,#dc2626);color:#fff}
+.btn-fb{background:linear-gradient(145deg,#3b82f6,#1877f2);color:#fff}
+.btn-game{background:linear-gradient(145deg,#fde047,#f59e0b);color:#451a03}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 22px;min-width:132px;animation:fadeUp .8s both}
+.stat:nth-child(2){animation-delay:.15s}.stat:nth-child(3){animation-delay:.3s}
+.stat b{font-size:26px;color:var(--yellow);display:block}
+.stat span{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.marquee{overflow:hidden;background:rgba(0,0,0,.32);border-block:2px solid rgba(250,204,21,.5);padding:12px 0;transform:rotate(-1.2deg) scale(1.02);margin:8px 0}
+.marquee .track{display:flex;gap:34px;width:max-content;white-space:nowrap;font-weight:1000;font-size:19px;letter-spacing:1px;animation:scrollX 20s linear infinite}
+.marquee .track span:nth-child(even){color:var(--yellow)}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+section{padding:52px 0;position:relative;z-index:2}
 h2{font-size:clamp(28px,5vw,40px);font-weight:1000;text-align:center}
-.lead{text-align:center;color:var(--muted);margin:12px auto 34px;max-width:560px;line-height:1.6}
+.lead{text-align:center;color:var(--muted);margin:12px auto 34px;max-width:580px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:26px 22px;transition:transform .15s ease,background .15s ease}
-.card:hover{transform:translateY(-5px);background:rgba(255,255,255,.14)}
-.card .icon{font-size:40px;margin-bottom:14px}
+.card{position:relative;overflow:hidden;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:26px 22px;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;transform-style:preserve-3d}
+.card:hover{background:rgba(255,255,255,.15);box-shadow:0 18px 36px rgba(0,0,0,.4)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.card:hover::before{transform:translateX(120%)}
+.card .icon{font-size:40px;margin-bottom:14px;display:inline-block;animation:bob 2.8s ease-in-out infinite}
+.card:nth-child(2) .icon{animation-delay:.6s}.card:nth-child(3) .icon{animation-delay:1.2s}.card:nth-child(4) .icon{animation-delay:1.8s}
 .card h3{font-size:20px;font-weight:900;margin-bottom:8px}
 .card p{color:var(--muted);line-height:1.55;font-size:15px}
 .shorts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;max-width:760px;margin:0 auto}
-.short{aspect-ratio:9/16;border-radius:20px;border:2px dashed rgba(250,204,21,.6);background:linear-gradient(170deg,rgba(109,40,217,.55),rgba(37,99,235,.45));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
-.short .play{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.short span{color:#fde68a;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.short{position:relative;overflow:hidden;aspect-ratio:9/16;border-radius:20px;padding:2px;background:linear-gradient(160deg,#facc15,#db2777,#2563eb,#facc15);background-size:300% 300%;animation:borderFlow 5s linear infinite;transition:transform .2s ease}
+.short:hover{transform:translateY(-7px) rotate(-1deg)}
+@keyframes borderFlow{to{background-position:300% 300%}}
+.short .inner{height:100%;border-radius:18px;background:linear-gradient(170deg,rgba(76,29,149,.92),rgba(29,78,216,.88));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.short .play{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:playPulse 1.8s ease-in-out infinite}
+@keyframes playPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{transform:scale(1.1);box-shadow:0 0 0 14px rgba(239,68,68,0)}}
+.short span{color:#fde68a;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;animation:twinkle 2s ease-in-out infinite}
+/* game */
+.gamebox{max-width:860px;margin:0 auto;background:rgba(0,0,0,.3);border:2px solid rgba(250,204,21,.55);border-radius:24px;padding:16px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:900}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 15px;font-size:15px}
+.pill b{color:var(--yellow)}
+#muteBtn{cursor:pointer;color:#fff;font:inherit}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 55%,#bbf7d0 100%)}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:rgba(46,16,101,.55);backdrop-filter:blur(2px);padding:20px}
+.overlay h3{font-size:clamp(26px,6vw,42px);font-weight:1000;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.overlay p{color:#ede9fe;font-weight:700;line-height:1.55;max-width:460px}
+.overlay .egg{font-size:52px;animation:bob 1.6s ease-in-out infinite}
+.playbtn{cursor:pointer;border:0;font:inherit;font-weight:1000;font-size:19px;padding:16px 34px;border-radius:16px;background:linear-gradient(145deg,#fde047,#f59e0b);color:#451a03;box-shadow:0 10px 24px rgba(0,0,0,.4);animation:btnBounce 1.8s ease-in-out infinite}
+.playbtn:hover{transform:scale(1.05)}
+.hidden{display:none!important}
+.howto{text-align:center;color:var(--muted);margin-top:14px;line-height:1.6;font-weight:600}
 .follow{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:44px 24px;text-align:center}
-footer{border-top:1px solid rgba(255,255,255,.14);padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.14);padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.reveal .card,.reveal .short{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in .card,.reveal.in .short{opacity:1;transform:none}
+.reveal.in .card:nth-child(2),.reveal.in .short:nth-child(2){transition-delay:.12s}
+.reveal.in .card:nth-child(3),.reveal.in .short:nth-child(3){transition-delay:.24s}
+.reveal.in .card:nth-child(4){transition-delay:.36s}
+.spark{position:fixed;z-index:50;pointer-events:none;font-size:18px;animation:sparkFly .9s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto}.reveal,.reveal .card,.reveal .short{opacity:1;transform:none}
+ h1 .w{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#">
@@ -74,6 +143,7 @@ footer{border-top:1px solid rgba(255,255,255,.14);padding:30px 0 40px;text-align
       <span>Roblox<span class="buddy">Buddy</span></span>
     </a>
     <nav class="navlinks">
+      <a href="#game">🎮 Play Game</a>
       <a href="#shorts">Latest Shorts</a>
       <a href="#what">What We Post</a>
       <a href="#follow">Follow</a>
@@ -81,42 +151,82 @@ footer{border-top:1px solid rgba(255,255,255,.14);padding:30px 0 40px;text-align
   </div>
 </header>
 <main>
-  <div class="hero wrap">
-    <div class="block b1"></div><div class="block b2"></div><div class="block b3"></div><div class="block b4"></div>
+  <div class="hero wrap" id="hero">
+    <div class="block b1" data-depth="18"></div><div class="block b2" data-depth="30"></div><div class="block b3" data-depth="12"></div>
+    <div class="block b4" data-depth="24"></div><div class="block b5" data-depth="38"></div><div class="block b6" data-depth="16"></div>
+    <div class="star s1" data-depth="26">✦</div><div class="star s2" data-depth="40">✦</div><div class="star s3" data-depth="20">✦</div><div class="star s4" data-depth="34">✦</div>
     <svg class="avatar" viewBox="0 0 200 200" role="img" aria-label="RobloxBuddy blocky avatar">
       <rect x="35" y="30" width="130" height="120" rx="22" fill="#facc15"/>
       <path d="M30 62 L52 22 L74 48 L96 16 L116 46 L140 20 L158 50 L172 34 L170 66 L30 66 Z" fill="#111827"/>
-      <circle cx="74" cy="98" r="10" fill="#111827"/><circle cx="126" cy="98" r="10" fill="#111827"/>
+      <circle class="eye" cx="74" cy="98" r="10" fill="#111827"/><circle class="eye" cx="126" cy="98" r="10" fill="#111827"/>
       <path d="M66 122 Q100 152 134 122" stroke="#111827" stroke-width="11" fill="none" stroke-linecap="round"/>
       <rect x="45" y="150" width="110" height="42" rx="14" fill="#ef4444"/>
       <rect x="86" y="150" width="28" height="42" fill="#dc2626"/>
+      <g class="arm"><rect x="150" y="118" width="26" height="52" rx="11" fill="#ef4444"/><rect x="148" y="96" width="30" height="30" rx="9" fill="#facc15"/></g>
     </svg>
     <div class="badge">🎮 New Short every day</div>
-    <h1>Roblox<span class="buddy">Buddy</span></h1>
+    <h1><span class="w">Roblox</span><span class="w w2 buddy">Buddy</span></h1>
     <p class="tagline">Daily Roblox Shorts 🔥</p>
     <p class="sub">Funny moments, epic heists, noob vs pro and crazy obby challenges — short, fast and full of fun. Your daily dose of Roblox, every single day.</p>
     <div class="cta">
-      <a class="btn btn-yt" href="https://www.youtube.com/@JobnovaJobs" target="_blank" rel="noopener">▶ Watch on YouTube</a>
-      <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61598262268734" target="_blank" rel="noopener">f Follow on Facebook</a>
+      <a class="btn btn-yt burst" href="https://www.youtube.com/@JobnovaJobs" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+      <a class="btn btn-fb burst" href="https://www.facebook.com/profile.php?id=61598262268734" target="_blank" rel="noopener">f Follow on Facebook</a>
+      <a class="btn btn-game" href="#game">🥚 Play the Game</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="1">0</span></b><span>Short every day</span></div>
+      <div class="stat"><b><span data-count="4">0</span></b><span>Fun series</span></div>
+      <div class="stat"><b><span data-count="100">0</span>%</b><span>Free fun</span></div>
     </div>
   </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+  <section id="game" class="wrap reveal">
+    <h2>🥚 Golden Egg Runner</h2>
+    <p class="lead">Buddy stole the Golden Egg and the monster is chasing him! Switch lanes, jump and slide — don't get caught!</p>
+    <div class="gamebox">
+      <div class="gamebar">
+        <span class="pill">🏃 Score <b id="score">0</b></span>
+        <span class="pill">🪙 Coins <b id="coins">0</b></span>
+        <span class="pill">🏆 Best <b id="best">0</b></span>
+        <button class="pill" id="muteBtn" type="button" aria-label="Toggle sound">🔊 Sound</button>
+      </div>
+      <div class="stage">
+        <canvas id="gameCanvas" width="800" height="440" aria-label="Golden Egg Runner game"></canvas>
+        <div class="overlay" id="startOverlay">
+          <div class="egg">🥚</div>
+          <h3>Golden Egg Runner</h3>
+          <p>Buddy is running with the Golden Egg — the monster is right behind him! 👹<br>◀ ▶ Swipe / arrow keys to change lane<br>⬆ Swipe up / SPACE to jump &nbsp;•&nbsp; ⬇ Swipe down to slide</p>
+          <button class="playbtn" id="startBtn" type="button">▶ Play Golden Egg Runner 🥚</button>
+        </div>
+        <div class="overlay hidden" id="overOverlay">
+          <div class="egg">💥</div>
+          <h3>Oh no! Buddy fell!</h3>
+          <p id="overText">Score: 0</p>
+          <button class="playbtn" id="restartBtn" type="button">↻ Play Again</button>
+        </div>
+      </div>
+      <p class="howto">📱 Phone: swipe ◀ ▶ to change lane, swipe ⬆ jump, swipe ⬇ slide<br>⌨️ Computer: ← → lanes &nbsp;•&nbsp; SPACE jump &nbsp;•&nbsp; ↓ slide &nbsp;•&nbsp; Hit something and the monster gets closer!</p>
+    </div>
+  </section>
+
   <section id="shorts" class="wrap reveal">
     <h2>🎬 Latest Shorts</h2>
     <p class="lead">Fresh RobloxBuddy Shorts are on the way. Subscribe and turn on notifications so you catch the very first ones!</p>
     <div class="shorts">
-      <div class="short"><div class="play">▶</div><b>The Golden Egg Heist</b><span>Coming Soon</span></div>
-      <div class="short"><div class="play">▶</div><b>Noob vs Pro</b><span>Coming Soon</span></div>
-      <div class="short"><div class="play">▶</div><b>Obby Challenge</b><span>Coming Soon</span></div>
+      <div class="short"><div class="inner"><div class="play">▶</div><b>The Golden Egg Heist</b><span>Coming Soon</span></div></div>
+      <div class="short"><div class="inner"><div class="play">▶</div><b>Noob vs Pro</b><span>Coming Soon</span></div></div>
+      <div class="short"><div class="inner"><div class="play">▶</div><b>Obby Challenge</b><span>Coming Soon</span></div></div>
     </div>
   </section>
   <section id="what" class="wrap reveal">
     <h2>⭐ What We Post</h2>
     <p class="lead">Every day a new blocky adventure. Here is what you will find on RobloxBuddy:</p>
     <div class="grid">
-      <div class="card"><div class="icon">😂</div><h3>Funny Moments</h3><p>Silly fails, funny reactions and moments that make you laugh out loud.</p></div>
-      <div class="card"><div class="icon">💰</div><h3>Epic Heists</h3><p>Golden eggs, secret vaults and daring escapes — can Buddy get away?</p></div>
-      <div class="card"><div class="icon">⚔️</div><h3>Noob vs Pro</h3><p>The classic battle! Who wins when the noob faces the pro?</p></div>
-      <div class="card"><div class="icon">🏃</div><h3>Obby Challenges</h3><p>Jump, dodge and don't fall! The hardest obby runs in short form.</p></div>
+      <div class="card tilt"><div class="icon">😂</div><h3>Funny Moments</h3><p>Silly fails, funny reactions and moments that make you laugh out loud.</p></div>
+      <div class="card tilt"><div class="icon">💰</div><h3>Epic Heists</h3><p>Golden eggs, secret vaults and daring escapes — can Buddy get away?</p></div>
+      <div class="card tilt"><div class="icon">⚔️</div><h3>Noob vs Pro</h3><p>The classic battle! Who wins when the noob faces the pro?</p></div>
+      <div class="card tilt"><div class="icon">🏃</div><h3>Obby Challenges</h3><p>Jump, dodge and don't fall! The hardest obby runs in short form.</p></div>
     </div>
   </section>
   <section id="follow" class="wrap reveal">
@@ -124,8 +234,8 @@ footer{border-top:1px solid rgba(255,255,255,.14);padding:30px 0 40px;text-align
       <h2>🔔 Join the Buddy Squad</h2>
       <p class="lead">Follow RobloxBuddy on YouTube and Facebook and never miss a Short.</p>
       <div class="cta">
-        <a class="btn btn-yt" href="https://www.youtube.com/@JobnovaJobs" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
-        <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61598262268734" target="_blank" rel="noopener">f Follow on Facebook</a>
+        <a class="btn btn-yt burst" href="https://www.youtube.com/@JobnovaJobs" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
+        <a class="btn btn-fb burst" href="https://www.facebook.com/profile.php?id=61598262268734" target="_blank" rel="noopener">f Follow on Facebook</a>
       </div>
     </div>
   </section>
@@ -137,8 +247,328 @@ footer{border-top:1px solid rgba(255,255,255,.14);padding:30px 0 40px;text-align
   </div>
 </footer>
 <script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* marquee */
+(()=>{const words=['ROBLOX','SHORTS','NOOB VS PRO','OBBY','HEISTS','FUNNY MOMENTS','GOLDEN EGG','DAILY FUN'];
+const html=words.map(w=>'<span>'+w+' ✦</span>').join('');
+document.getElementById('marqueeTrack').innerHTML=html+html;})();
+/* scroll reveal + counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=+el.dataset.count; if(reduced){el.textContent=target;return;}
+  const t0=performance.now(),dur=1100;
+  (function tick(t){const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);})(t0);
+});
+/* hero parallax */
+if(!reduced){
+  const hero=document.getElementById('hero'),layers=hero.querySelectorAll('[data-depth]');
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    layers.forEach(l=>{const d=+l.dataset.depth;l.style.translate=(-x*d)+'px '+(-y*d)+'px';});
+  });
+  hero.addEventListener('pointerleave',()=>layers.forEach(l=>l.style.translate='0px 0px'));
+}
+/* card tilt */
+if(!reduced&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='perspective(700px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-5px)';
+    });
+    card.addEventListener('pointerleave',()=>card.style.transform='');
+  });
+}
+/* confetti burst on follow buttons */
+document.querySelectorAll('.burst').forEach(btn=>btn.addEventListener('click',e=>{
+  if(reduced)return;
+  const icons=['✦','⭐','🎉','🥚','💛'];
+  for(let i=0;i<16;i++){
+    const s=document.createElement('span');s.className='spark';s.textContent=icons[i%icons.length];
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    s.style.setProperty('--dx',(Math.random()*260-130)+'px');
+    s.style.setProperty('--dy',(Math.random()*-220-30)+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),950);
+  }
+}));
+
+/* ============ Golden Egg Runner — 3-lane endless runner ============ */
+(()=>{
+const cv=document.getElementById('gameCanvas'),ctx=cv.getContext('2d');
+const W=800,H=440,HORIZON=118;
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),coinEl=document.getElementById('coins');
+const startOv=document.getElementById('startOverlay'),overOv=document.getElementById('overOverlay');
+let best=+(localStorage.getItem('robloxbuddy-egg-best')||0);bestEl.textContent=best;
+let state='ready',raf=0,last=0,score=0,coinsGot=0,speed=26,frame=0,spawnIn=1.1,shake=0,invuln=0;
+let lane=0,laneX=0,jumpY=0,jumpV=0,sliding=0,runPhase=0,monsterGap=30,obstacles=[],coins=[],clouds=[],particles=[];
+let muted=false,audio=null;
+function beep(f,d,type){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator(),g=audio.createGain();o.type=type||'square';o.frequency.value=f;
+  g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+  o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d);}catch(e){}}
+document.getElementById('muteBtn').addEventListener('click',e=>{muted=!muted;e.target.textContent=muted?'🔇 Muted':'🔊 Sound';});
+function proj(l,z){const s=26/(26+z);return{x:400+l*178*s,y:HORIZON+(H-HORIZON)*s,s};}
+function reset(){
+  score=0;coinsGot=0;speed=26;frame=0;spawnIn=1.2;shake=0;invuln=0;
+  lane=0;laneX=0;jumpY=0;jumpV=0;sliding=0;runPhase=0;monsterGap=26;
+  obstacles=[];coins=[];particles=[];
+  clouds=Array.from({length:6},(_,i)=>({x:i*150+Math.random()*60,y:20+Math.random()*56,s:.7+Math.random()*.8}));
+  scoreEl.textContent=0;coinEl.textContent=0;
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawBuddy(cx,feetY,scale,phase,slide,jump){
+  const bob=jump>4?0:Math.abs(Math.sin(phase))*7*scale;
+  const squash=slide>0?.58:1;
+  ctx.save();ctx.translate(cx,feetY-jump-bob);ctx.scale(scale,scale*squash);
+  const swing=Math.sin(phase)*16, swing2=Math.sin(phase+Math.PI)*16;
+  /* shadow handled outside */
+  /* legs (blue pants) running */
+  ctx.fillStyle='#2563eb';
+  ctx.save();ctx.translate(-15,-44);ctx.rotate((jump>4?22:swing)*Math.PI/180);rr(-9,0,18,42,6);ctx.fill();
+  ctx.fillStyle='#111827';rr(-10,38,22,10,4);ctx.fill();ctx.restore();
+  ctx.fillStyle='#1d4ed8';
+  ctx.save();ctx.translate(15,-44);ctx.rotate((jump>4?-14:swing2)*Math.PI/180);rr(-9,0,18,42,6);ctx.fill();
+  ctx.fillStyle='#111827';rr(-10,38,22,10,4);ctx.fill();ctx.restore();
+  /* red hoodie back */
+  ctx.fillStyle='#ef4444';rr(-34,-96,68,58,14);ctx.fill();
+  ctx.fillStyle='#dc2626';rr(-20,-104,40,18,9);ctx.fill(); /* hood */
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='900 15px system-ui';ctx.textAlign='center';ctx.fillText('BUDDY',0,-62);
+  /* left arm swinging */
+  ctx.fillStyle='#ef4444';
+  ctx.save();ctx.translate(-36,-88);ctx.rotate((jump>4?-30:swing2)*Math.PI/180);rr(-9,0,18,44,8);ctx.fill();
+  ctx.fillStyle='#facc15';rr(-9,40,18,16,6);ctx.fill();ctx.restore();
+  /* right arm holding golden egg up */
+  ctx.fillStyle='#ef4444';
+  ctx.save();ctx.translate(36,-88);ctx.rotate(-38*Math.PI/180);rr(-9,0,18,42,8);ctx.fill();ctx.restore();
+  const eg=ctx.createRadialGradient(58,-104,5,62,-96,34);eg.addColorStop(0,'#fef08a');eg.addColorStop(.6,'#facc15');eg.addColorStop(1,'#d97706');
+  ctx.fillStyle=eg;ctx.beginPath();ctx.ellipse(63,-96,24,31,.25,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.ellipse(54,-110,7,11,-.5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#facc15';rr(44,-74,19,18,6);ctx.fill();
+  /* yellow blocky head from behind + spiky hair */
+  ctx.fillStyle='#facc15';rr(-31,-152,62,58,13);ctx.fill();
+  ctx.fillStyle='#111827';ctx.beginPath();
+  ctx.moveTo(-34,-128);ctx.lineTo(-24,-168);ctx.lineTo(-10,-140);ctx.lineTo(2,-174);ctx.lineTo(12,-141);ctx.lineTo(26,-166);ctx.lineTo(34,-132);ctx.lineTo(34,-118);ctx.lineTo(-34,-118);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+function drawMonster(cx,feetY,scale,phase){
+  const bob=Math.abs(Math.sin(phase+1))*9*scale;
+  ctx.save();ctx.translate(cx,feetY-bob);ctx.scale(scale,scale);
+  const swing=Math.sin(phase)*18;
+  /* legs */
+  ctx.fillStyle='#365314';
+  ctx.save();ctx.translate(-24,-52);ctx.rotate(swing*Math.PI/180);rr(-13,0,26,52,8);ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(24,-52);ctx.rotate(-swing*Math.PI/180);rr(-13,0,26,52,8);ctx.fill();ctx.restore();
+  /* big purple body */
+  ctx.fillStyle='#7c3aed';rr(-52,-128,104,84,22);ctx.fill();
+  ctx.fillStyle='#a78bfa';ctx.beginPath();ctx.ellipse(0,-78,30,26,0,0,7);ctx.fill();
+  /* long arms reaching forward */
+  ctx.fillStyle='#7c3aed';
+  ctx.save();ctx.translate(-54,-116);ctx.rotate((24+swing*.5)*Math.PI/180);rr(-12,0,24,72,11);ctx.fill();
+  ctx.fillStyle='#84cc16';rr(-15,66,30,24,9);ctx.fill();ctx.restore();
+  ctx.fillStyle='#7c3aed';
+  ctx.save();ctx.translate(54,-116);ctx.rotate((-24-swing*.5)*Math.PI/180);rr(-12,0,24,72,11);ctx.fill();
+  ctx.fillStyle='#84cc16';rr(-15,66,30,24,9);ctx.fill();ctx.restore();
+  /* head */
+  ctx.fillStyle='#84cc16';rr(-44,-196,88,76,20);ctx.fill();
+  /* horns */
+  ctx.fillStyle='#fef08a';
+  ctx.beginPath();ctx.moveTo(-40,-188);ctx.lineTo(-62,-228);ctx.lineTo(-22,-200);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(40,-188);ctx.lineTo(62,-228);ctx.lineTo(22,-200);ctx.closePath();ctx.fill();
+  /* angry-funny eyes */
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-19,-162,14,0,7);ctx.arc(19,-162,14,0,7);ctx.fill();
+  ctx.fillStyle='#111827';ctx.beginPath();ctx.arc(-16,-160,6.5,0,7);ctx.arc(16,-160,6.5,0,7);ctx.fill();
+  ctx.strokeStyle='#365314';ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-34,-184);ctx.lineTo(-6,-174);ctx.moveTo(34,-184);ctx.lineTo(6,-174);ctx.stroke();
+  /* toothy mouth */
+  ctx.fillStyle='#450a0a';rr(-28,-146,56,24,11);ctx.fill();
+  ctx.fillStyle='#fff';
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-24+i*14,-146);ctx.lineTo(-17+i*14,-132);ctx.lineTo(-10+i*14,-146);ctx.closePath();ctx.fill();}
+  ctx.restore();
+}
+function drawObstacle(o){
+  const p=proj(o.lane,o.z),s=p.s,w=150*s;
+  if(o.type==='barrier'){ /* low — jump it */
+    const h=62*s;
+    ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(p.x,p.y,w*.52,9*s,0,0,7);ctx.fill();
+    ctx.fillStyle='#f97316';rr(p.x-w/2,p.y-h,w,h,8*s);ctx.fill();
+    ctx.fillStyle='#fff';for(let i=0;i<3;i++)ctx.fillRect(p.x-w/2+6*s,p.y-h+8*s+i*19*s,w-12*s,9*s);
+    ctx.fillStyle='#dc2626';for(let i=0;i<3;i++)ctx.fillRect(p.x-w/2+(16+i*44)*s,p.y-h+8*s+i*19*s,22*s,9*s);
+    ctx.fillStyle='#7c2d12';ctx.font='900 '+(19*s)+'px system-ui';ctx.textAlign='center';ctx.fillText('⬆ JUMP',p.x,p.y-h-9*s);
+  }else if(o.type==='overhead'){ /* high sign — slide under */
+    const top=p.y-196*s,barH=74*s;
+    ctx.fillStyle='#334155';rr(p.x-w/2,top,13*s,196*s,5*s);ctx.fill();rr(p.x+w/2-13*s,top,13*s,196*s,5*s);ctx.fill();
+    ctx.fillStyle='#0ea5e9';rr(p.x-w/2-8*s,top,w+16*s,barH,10*s);ctx.fill();
+    ctx.strokeStyle='#facc15';ctx.lineWidth=5*s;rr(p.x-w/2-8*s,top,w+16*s,barH,10*s);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='900 '+(25*s)+'px system-ui';ctx.textAlign='center';ctx.fillText('⬇ SLIDE',p.x,top+barH/2+9*s);
+  }else{ /* full block — dodge */
+    const h=168*s;
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(p.x,p.y,w*.54,10*s,0,0,7);ctx.fill();
+    const g=ctx.createLinearGradient(p.x,p.y-h,p.x,p.y);g.addColorStop(0,'#c084fc');g.addColorStop(1,'#6d28d9');
+    ctx.fillStyle=g;rr(p.x-w/2,p.y-h,w,h,12*s);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=4*s;rr(p.x-w/2+7*s,p.y-h+7*s,w-14*s,h-14*s,9*s);ctx.stroke();
+    ctx.fillStyle='#facc15';ctx.font='1000 '+(52*s)+'px system-ui';ctx.textAlign='center';ctx.fillText('✖',p.x,p.y-h/2+19*s);
+    ctx.fillStyle='#fff';ctx.font='900 '+(18*s)+'px system-ui';ctx.fillText('DODGE!',p.x,p.y-h-10*s);
+  }
+}
+function draw(){
+  ctx.save();
+  if(shake>0){ctx.translate(Math.random()*shake-shake/2,Math.random()*shake-shake/2);shake*=.86;if(shake<.4)shake=0;}
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#38bdf8');sky.addColorStop(.45,'#a5f3fc');sky.addColorStop(1,'#dcfce7');
+  ctx.fillStyle=sky;ctx.fillRect(-12,-12,W+24,H+24);
+  ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(724,52,29,0,7);ctx.fill();
+  ctx.fillStyle='rgba(253,224,71,.35)';ctx.beginPath();ctx.arc(724,52,43,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.92)';
+  clouds.forEach(c=>{ctx.beginPath();ctx.ellipse(c.x,c.y,34*c.s,15*c.s,0,0,7);ctx.ellipse(c.x+24*c.s,c.y+4,24*c.s,12*c.s,0,0,7);ctx.fill();});
+  /* side buildings / blocks */
+  for(let i=0;i<7;i++){
+    const z=((i*17-(score*.9)%17)+119)%119, p=proj(0,z);
+    const bh=(120+(i%3)*55)*p.s,bw=92*p.s;
+    ctx.fillStyle=i%2?'#818cf8':'#f472b6';ctx.fillRect(400-330*p.s-bw,HORIZON+(H-HORIZON)*p.s-bh,bw,bh);
+    ctx.fillStyle=i%2?'#fbbf24':'#60a5fa';ctx.fillRect(400+330*p.s,HORIZON+(H-HORIZON)*p.s-bh,bw,bh);
+    ctx.fillStyle='rgba(255,255,255,.75)';
+    for(let r=0;r<3;r++)for(let c=0;c<2;c++){
+      ctx.fillRect(400-330*p.s-bw+14*p.s+c*38*p.s,HORIZON+(H-HORIZON)*p.s-bh+16*p.s+r*38*p.s,20*p.s,20*p.s);
+      ctx.fillRect(400+330*p.s+14*p.s+c*38*p.s,HORIZON+(H-HORIZON)*p.s-bh+16*p.s+r*38*p.s,20*p.s,20*p.s);
+    }
+  }
+  /* grass sides + track */
+  ctx.fillStyle='#22c55e';ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(400-268,H);ctx.lineTo(400-52,HORIZON);ctx.lineTo(0,HORIZON);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(W,H);ctx.lineTo(400+268,H);ctx.lineTo(400+52,HORIZON);ctx.lineTo(W,HORIZON);ctx.closePath();ctx.fill();
+  const tg=ctx.createLinearGradient(0,HORIZON,0,H);tg.addColorStop(0,'#78716c');tg.addColorStop(1,'#44403c');
+  ctx.fillStyle=tg;ctx.beginPath();ctx.moveTo(400-268,H);ctx.lineTo(400+268,H);ctx.lineTo(400+52,HORIZON);ctx.lineTo(400-52,HORIZON);ctx.closePath();ctx.fill();
+  /* sleepers */
+  ctx.fillStyle='rgba(0,0,0,.28)';
+  for(let i=0;i<14;i++){const z=((i*8.5-(score*1.4)%8.5)+119)%119,p=proj(0,z);
+    ctx.fillRect(400-262*p.s,p.y-4*p.s,524*p.s,7*p.s);}
+  /* lane lines */
+  ctx.strokeStyle='rgba(250,204,21,.9)';ctx.lineWidth=5;ctx.setLineDash([26,22]);ctx.lineDashOffset=-(score*22)%48;
+  [-0.5,0.5].forEach(l=>{const a=proj(l,0),b=proj(l,110);ctx.beginPath();ctx.moveTo(a.x,H);ctx.lineTo(b.x,b.y);ctx.stroke();});
+  ctx.setLineDash([]);
+  ctx.strokeStyle='#fff';ctx.lineWidth=6;
+  [-1.5,1.5].forEach(l=>{const a=proj(l,0),b=proj(l,110);ctx.beginPath();ctx.moveTo(a.x,H);ctx.lineTo(b.x,b.y);ctx.stroke();});
+  /* coins */
+  coins.slice().sort((a,b)=>b.z-a.z).forEach(c=>{
+    const p=proj(c.lane,c.z),bobY=Math.sin(frame*.12+c.z)*5*p.s, sq=Math.abs(Math.cos(frame*.1+c.z*.3));
+    ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.ellipse(p.x,p.y-58*p.s+bobY,17*p.s*Math.max(.3,sq),20*p.s,0,0,7);ctx.fill();
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.ellipse(p.x,p.y-58*p.s+bobY,11*p.s*Math.max(.3,sq),14*p.s,0,0,7);ctx.fill();
+    ctx.fillStyle='#b45309';ctx.font='900 '+(17*p.s)+'px system-ui';ctx.textAlign='center';ctx.fillText('★',p.x,p.y-52*p.s+bobY);
+  });
+  /* obstacles far to near */
+  obstacles.slice().sort((a,b)=>b.z-a.z).forEach(drawObstacle);
+  /* monster behind (closer = bigger + lower) */
+  const closeness=1-Math.min(1,monsterGap/85); /* 0 far .. 1 caught */
+  const mScale=.62+closeness*.95, mX=400+laneX*150-118+closeness*46, mFeet=H-6+closeness*26;
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(mX,mFeet,74*mScale,13*mScale,0,0,7);ctx.fill();
+  if(!(invuln>0&&frame%6<3))drawMonster(mX,mFeet,mScale,runPhase*1.06);
+  /* player */
+  const pX=400+laneX*178,pFeet=H-14;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(pX,pFeet+4,52*(1-jumpY/260),11,0,0,7);ctx.fill();
+  if(!(invuln>0&&frame%6<3))drawBuddy(pX,pFeet,1.02,runPhase,sliding,jumpY);
+  /* particles */
+  particles.forEach(p=>{ctx.fillStyle='rgba(255,255,255,'+p.a+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+  /* monster warning */
+  if(state==='playing'&&monsterGap<30){
+    ctx.fillStyle='rgba(220,38,38,'+(0.65+Math.sin(frame*.35)*.35)+')';
+    ctx.font='1000 25px system-ui';ctx.textAlign='center';ctx.fillText('⚠️ MONSTER IS CLOSE! RUN! ⚠️',400,42);
+  }
+  ctx.restore();
+}
+function move(dir){if(state!=='playing')return;const nl=Math.max(-1,Math.min(1,lane+dir));if(nl!==lane){lane=nl;beep(520,.07,'triangle');}}
+function doJump(){if(state!=='playing')return;if(jumpY<=0){jumpV=15.2;sliding=0;beep(640,.12,'square');}}
+function doSlide(){if(state!=='playing')return;if(jumpY>0)jumpV=-17;sliding=34;beep(340,.1,'triangle');}
+function stumble(o){
+  if(invuln>0)return;
+  invuln=85;shake=13;monsterGap-=46;speed=Math.max(22,speed-7);beep(150,.3,'sawtooth');
+  for(let i=0;i<12;i++)particles.push({x:400+laneX*178,y:H-90,r:3+Math.random()*5,a:.85,vx:Math.random()*6-3,vy:Math.random()*-4});
+  if(monsterGap<=0)gameOver();
+}
+function gameOver(){
+  state='over';shake=15;beep(130,.45,'sawtooth');setTimeout(()=>beep(90,.5,'sawtooth'),160);
+  const s=Math.floor(score);
+  if(s>best){best=s;localStorage.setItem('robloxbuddy-egg-best',best);bestEl.textContent=best;}
+  document.getElementById('overText').innerHTML='👹 The monster caught Buddy!<br>Score: <b>'+s+'</b> &nbsp;•&nbsp; 🪙 Coins: <b>'+coinsGot+'</b> &nbsp;•&nbsp; Best: <b>'+best+'</b>'+(s>=best&&s>0?'<br>🏆 New best score!':'');
+  draw();overOv.classList.remove('hidden');
+}
+function step(dt){
+  frame++;score+=dt*speed*.32;scoreEl.textContent=Math.floor(score);
+  speed=Math.min(52,26+score*.012);
+  runPhase+=dt*(7+speed*.16);
+  laneX+=(lane-laneX)*Math.min(1,dt*11);
+  if(jumpV!==0||jumpY>0){jumpY+=jumpV*dt*3.4;jumpV-=dt*46;if(jumpY<=0){jumpY=0;jumpV=0;beep(300,.05,'triangle');}}
+  if(sliding>0)sliding-=dt*60;
+  if(invuln>0)invuln-=dt*60;
+  monsterGap=Math.min(85,monsterGap+dt*3.1);
+  clouds.forEach(c=>{c.x-=dt*14;if(c.x<-80){c.x=W+60;c.y=20+Math.random()*56;}});
+  if(frame%6===0&&jumpY<=0)particles.push({x:400+laneX*178-16,y:H-16,r:3+Math.random()*4,a:.5,vx:-40-Math.random()*40,vy:-16});
+  particles=particles.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.a-=dt*1.5;return p.a>0;});
+  spawnIn-=dt;
+  if(spawnIn<=0){
+    const types=['barrier','overhead','block','barrier','overhead'];
+    const used=new Set(),count=Math.random()<.34?2:1;
+    for(let i=0;i<count;i++){
+      let l;do{l=Math.floor(Math.random()*3)-1;}while(used.has(l));used.add(l);
+      obstacles.push({type:types[Math.floor(Math.random()*types.length)],lane:l,z:112});
+    }
+    if(Math.random()<.7){
+      let cl=Math.floor(Math.random()*3)-1;
+      for(let i=0;i<4;i++)coins.push({lane:cl,z:104+i*7});
+    }
+    spawnIn=Math.max(.72,1.55-speed*.016)+Math.random()*.45;
+  }
+  const dz=speed*dt;
+  obstacles.forEach(o=>{o.z-=dz;});
+  coins=coins.filter(c=>{c.z-=dz;
+    if(c.z<3.4&&c.z>-2&&Math.abs(laneX-c.lane)<.5){coinsGot++;coinEl.textContent=coinsGot;score+=8;beep(1020,.08,'sine');return false;}
+    return c.z>-4;});
+  for(const o of obstacles){
+    if(!o.hit&&o.z<3.2&&o.z>-2.4&&Math.abs(laneX-o.lane)<.46){
+      const ok=(o.type==='barrier'&&jumpY>52)||(o.type==='overhead'&&sliding>0&&jumpY<=4);
+      if(!ok){o.hit=true;stumble(o);if(state!=='playing')return;}
+    }
+  }
+  obstacles=obstacles.filter(o=>o.z>-5);
+}
+function loop(t){
+  if(state!=='playing')return;
+  const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  step(dt);draw();
+  if(state==='playing')raf=requestAnimationFrame(loop);
+}
+function start(){
+  reset();state='playing';last=0;
+  startOv.classList.add('hidden');overOv.classList.add('hidden');
+  cancelAnimationFrame(raf);draw();raf=requestAnimationFrame(loop);beep(760,.1,'square');
+}
+document.getElementById('startBtn').addEventListener('click',e=>{e.stopPropagation();start();});
+document.getElementById('restartBtn').addEventListener('click',e=>{e.stopPropagation();start();});
+/* touch swipe + tap */
+let tx=0,ty=0;
+cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(state!=='playing')return;
+  if(Math.abs(dx)<24&&Math.abs(dy)<24){doJump();return;}
+  if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);
+  else if(dy<0)doJump();else doSlide();
+},{passive:true});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&state==='playing')doJump();});
+document.addEventListener('keydown',e=>{
+  const r=cv.getBoundingClientRect(),visible=r.bottom>0&&r.top<innerHeight;
+  if(!visible)return;
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();
+  if(state!=='playing'){if(e.code==='Space'||e.code==='Enter')start();return;}
+  if(e.code==='ArrowLeft'||e.code==='KeyA')move(-1);
+  else if(e.code==='ArrowRight'||e.code==='KeyD')move(1);
+  else if(e.code==='ArrowUp'||e.code==='KeyW'||e.code==='Space')doJump();
+  else if(e.code==='ArrowDown'||e.code==='KeyS')doSlide();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='playing'){cancelAnimationFrame(raf);state='paused';}
+  else if(!document.hidden&&state==='paused'){state='playing';last=0;raf=requestAnimationFrame(loop);}
+});
+reset();draw();
+})();
+
 </script>
 </body>
 </html>
