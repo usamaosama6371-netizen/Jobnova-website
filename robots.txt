@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://usamaosama6371-netizen.github.io/Jobnova-website/sitemap.xml
