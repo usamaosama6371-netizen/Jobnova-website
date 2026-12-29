@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* Kill stale Jobnova service worker/cache so the new RobloxBuddy site (with game) always loads */
+(function(){try{
+  var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  var jobs=[];
+  if('serviceWorker' in navigator){jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}).catch(function(){}));}
+  if(window.caches&&caches.keys){jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}).catch(function(){}));}
+  Promise.all(jobs).then(function(){
+    if(hadController&&!sessionStorage.getItem('rb-sw-killed')){sessionStorage.setItem('rb-sw-killed','1');location.reload();}
+  });
+}catch(e){}})();
+</script>
 <title>RobloxBuddy — Daily Roblox Shorts | Funny Moments, Heists & Noob vs Pro</title>
 <meta name="description" content="RobloxBuddy brings you daily Roblox Shorts: funny moments, epic heists, noob vs pro, obby challenges and viral Roblox stories. Play the Golden Egg Runner game and watch on YouTube and Facebook.">
 <meta name="keywords" content="RobloxBuddy, Roblox Shorts, Roblox funny moments, noob vs pro, Roblox obby, Roblox heist, Roblox animation, gaming shorts, Golden Egg Runner game">
@@ -101,18 +116,18 @@ h2{font-size:clamp(28px,5vw,40px);font-weight:1000;text-align:center}
 @keyframes playPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{transform:scale(1.1);box-shadow:0 0 0 14px rgba(239,68,68,0)}}
 .short span{color:#fde68a;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;animation:twinkle 2s ease-in-out infinite}
 /* game */
-.gamebox{max-width:860px;margin:0 auto;background:rgba(0,0,0,.3);border:2px solid rgba(250,204,21,.55);border-radius:24px;padding:16px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.gamebox{width:100%;max-width:860px;overflow:hidden;margin:0 auto;background:rgba(0,0,0,.3);border:2px solid rgba(250,204,21,.55);border-radius:24px;padding:16px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
 .gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:900}
 .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 15px;font-size:15px}
 .pill b{color:var(--yellow)}
 #muteBtn{cursor:pointer;color:#fff;font:inherit}
-.stage{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 55%,#bbf7d0 100%)}
-canvas{display:block;width:100%;height:auto;touch-action:manipulation}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:rgba(46,16,101,.55);backdrop-filter:blur(2px);padding:20px}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#38bdf8 0%,#7dd3fc 55%,#bbf7d0 100%);width:100%;height:min(55vw,440px);min-height:320px}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.overlay{position:absolute;inset:0;z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:rgba(46,16,101,.55);backdrop-filter:blur(2px);padding:20px}
 .overlay h3{font-size:clamp(26px,6vw,42px);font-weight:1000;text-shadow:0 4px 0 rgba(0,0,0,.3)}
-.overlay p{color:#ede9fe;font-weight:700;line-height:1.55;max-width:460px}
+.overlay p{color:#ede9fe;overflow-wrap:break-word;font-weight:700;line-height:1.55;max-width:460px}
 .overlay .egg{font-size:52px;animation:bob 1.6s ease-in-out infinite}
-.playbtn{cursor:pointer;border:0;font:inherit;font-weight:1000;font-size:19px;padding:16px 34px;border-radius:16px;background:linear-gradient(145deg,#fde047,#f59e0b);color:#451a03;box-shadow:0 10px 24px rgba(0,0,0,.4);animation:btnBounce 1.8s ease-in-out infinite}
+.playbtn{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;max-width:100%;white-space:normal;border:0;font:inherit;font-weight:1000;font-size:19px;padding:16px 34px;border-radius:16px;background:linear-gradient(145deg,#fde047,#f59e0b);color:#451a03;box-shadow:0 10px 24px rgba(0,0,0,.4);animation:btnBounce 1.8s ease-in-out infinite}
 .playbtn:hover{transform:scale(1.05)}
 .hidden{display:none!important}
 .howto{text-align:center;color:var(--muted);margin-top:14px;line-height:1.6;font-weight:600}
@@ -127,6 +142,16 @@ footer{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.14);pa
 .reveal.in .card:nth-child(4){transition-delay:.36s}
 .spark{position:fixed;z-index:50;pointer-events:none;font-size:18px;animation:sparkFly .9s ease-out forwards}
 @keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.4);opacity:0}}
+@media(max-width:640px){
+ .stage{height:380px;min-height:380px}
+ .overlay{gap:9px;padding:14px}
+ .overlay .egg{font-size:34px}
+ .overlay h3{font-size:27px}
+ .overlay p{font-size:14px;line-height:1.45}
+ .playbtn{font-size:17px;padding:14px 24px}
+ .gamebox{padding:11px}
+ section{padding:38px 0}
+}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  html{scroll-behavior:auto}.reveal,.reveal .card,.reveal .short{opacity:1;transform:none}
@@ -181,7 +206,7 @@ footer{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.14);pa
   </div>
   <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
 
-  <section id="game" class="wrap reveal">
+  <section id="game" class="wrap">
     <h2>🥚 Golden Egg Runner</h2>
     <p class="lead">Buddy stole the Golden Egg and the monster is chasing him! Switch lanes, jump and slide — don't get caught!</p>
     <div class="gamebox">
@@ -253,8 +278,11 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const html=words.map(w=>'<span>'+w+' ✦</span>').join('');
 document.getElementById('marqueeTrack').innerHTML=html+html;})();
 /* scroll reveal + counters */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'80px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),1600);
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
 document.querySelectorAll('[data-count]').forEach(el=>{
   const target=+el.dataset.count; if(reduced){el.textContent=target;return;}
   const t0=performance.now(),dur=1100;
@@ -298,11 +326,11 @@ const cv=document.getElementById('gameCanvas'),ctx=cv.getContext('2d');
 const W=800,H=440,HORIZON=118;
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),coinEl=document.getElementById('coins');
 const startOv=document.getElementById('startOverlay'),overOv=document.getElementById('overOverlay');
-let best=+(localStorage.getItem('robloxbuddy-egg-best')||0);bestEl.textContent=best;
+let best=0;try{best=+(localStorage.getItem('robloxbuddy-egg-best')||0);}catch(e){}bestEl.textContent=best;
 let state='ready',raf=0,last=0,score=0,coinsGot=0,speed=26,frame=0,spawnIn=1.1,shake=0,invuln=0;
 let lane=0,laneX=0,jumpY=0,jumpV=0,sliding=0,runPhase=0,monsterGap=30,obstacles=[],coins=[],clouds=[],particles=[];
 let muted=false,audio=null;
-function beep(f,d,type){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+function beep(f,d,type){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
   const o=audio.createOscillator(),g=audio.createGain();o.type=type||'square';o.frequency.value=f;
   g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
   o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d);}catch(e){}}
@@ -485,7 +513,7 @@ function stumble(o){
 function gameOver(){
   state='over';shake=15;beep(130,.45,'sawtooth');setTimeout(()=>beep(90,.5,'sawtooth'),160);
   const s=Math.floor(score);
-  if(s>best){best=s;localStorage.setItem('robloxbuddy-egg-best',best);bestEl.textContent=best;}
+  if(s>best){best=s;try{localStorage.setItem('robloxbuddy-egg-best',best);}catch(e){}bestEl.textContent=best;}
   document.getElementById('overText').innerHTML='👹 The monster caught Buddy!<br>Score: <b>'+s+'</b> &nbsp;•&nbsp; 🪙 Coins: <b>'+coinsGot+'</b> &nbsp;•&nbsp; Best: <b>'+best+'</b>'+(s>=best&&s>0?'<br>🏆 New best score!':'');
   draw();overOv.classList.remove('hidden');
 }
@@ -528,8 +556,10 @@ function step(dt){
   }
   obstacles=obstacles.filter(o=>o.z>-5);
 }
+let lastFrameAt=0;
 function loop(t){
   if(state!=='playing')return;
+  lastFrameAt=Date.now();
   const dt=Math.min(.05,(t-(last||t))/1000);last=t;
   step(dt);draw();
   if(state==='playing')raf=requestAnimationFrame(loop);
@@ -539,19 +569,32 @@ function start(){
   startOv.classList.add('hidden');overOv.classList.add('hidden');
   cancelAnimationFrame(raf);draw();raf=requestAnimationFrame(loop);beep(760,.1,'square');
 }
-document.getElementById('startBtn').addEventListener('click',e=>{e.stopPropagation();start();});
-document.getElementById('restartBtn').addEventListener('click',e=>{e.stopPropagation();start();});
+let lastStartTap=0;
+function startFromTap(e){if(e){e.preventDefault();e.stopPropagation();}
+  const now=Date.now();if(now-lastStartTap<500)return;lastStartTap=now;start();}
+['startBtn','restartBtn'].forEach(id=>{
+  const b=document.getElementById(id);
+  b.addEventListener('click',startFromTap);
+  b.addEventListener('touchend',startFromTap,{passive:false});
+  b.addEventListener('pointerup',startFromTap);
+});
+[startOv,overOv].forEach(ov=>{
+  ov.addEventListener('click',startFromTap);
+  ov.addEventListener('touchend',startFromTap,{passive:false});
+});
 /* touch swipe + tap */
 let tx=0,ty=0;
-cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;if(state==='playing')e.preventDefault();},{passive:false});
 cv.addEventListener('touchend',e=>{
   const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
-  if(state!=='playing')return;
+  if(state!=='playing'){startFromTap(e);return;}
+  e.preventDefault();
   if(Math.abs(dx)<24&&Math.abs(dy)<24){doJump();return;}
   if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);
   else if(dy<0)doJump();else doSlide();
-},{passive:true});
-cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&state==='playing')doJump();});
+},{passive:false});
+cv.addEventListener('touchmove',e=>{if(state==='playing')e.preventDefault();},{passive:false});
+cv.addEventListener('pointerdown',e=>{if(state!=='playing'){startFromTap(e);return;}if(e.pointerType==='mouse')doJump();});
 document.addEventListener('keydown',e=>{
   const r=cv.getBoundingClientRect(),visible=r.bottom>0&&r.top<innerHeight;
   if(!visible)return;
@@ -566,6 +609,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&state==='playing'){cancelAnimationFrame(raf);state='paused';}
   else if(!document.hidden&&state==='paused'){state='playing';last=0;raf=requestAnimationFrame(loop);}
 });
+setInterval(()=>{if(state==='playing'&&Date.now()-lastFrameAt>700){last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}},500);
 reset();draw();
 })();
 

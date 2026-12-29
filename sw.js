@@ -1,1 +1,26 @@
-if(!self.define){let e,s={};const i=(i,n)=>(i=new URL(i+".js",n).href,s[i]||new Promise(s=>{if("document"in self){const e=document.createElement("script");e.src=i,e.onload=s,document.head.appendChild(e)}else e=i,importScripts(i),s()}).then(()=>{let e=s[i];if(!e)throw new Error(`Module ${i} didn’t register its module`);return e}));self.define=(n,r)=>{const o=e||("document"in self?document.currentScript.src:"")||location.href;if(s[o])return;let c={};const l=e=>i(e,o),t={module:{uri:o},exports:c,require:l};s[o]=Promise.all(n.map(e=>t[e]||l(e))).then(e=>(r(...e),c))}}define(["./workbox-dcde9eb3"],function(e){"use strict";self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"registerSW.js",revision:"402b66900e731ca748771b6fc5e7a068"},{url:"logo.webp",revision:"a8a671ecb9894df4e2529e5a49914cc4"},{url:"logo.svg",revision:"7a0cd5abc403c314cd73e7de38ff1a02"},{url:"index.html",revision:"4c38710c959968b4c73340d09d50bea7"},{url:"icon-512.png",revision:"015fa5c5dc5193ed4ae3ada222c12d5e"},{url:"icon-192.png",revision:"9d8e53e20eda25928ed766f383b4fcb4"},{url:"favicon.svg",revision:"7a0cd5abc403c314cd73e7de38ff1a02"},{url:"favicon.png",revision:"c2c7e538968d85dd6424ddbc7971f6d6"},{url:"assets/rolldown-runtime-Dl_DZoUm.js",revision:null},{url:"assets/react-DI-o-uyx.js",revision:null},{url:"assets/motion-kePnFiBk.js",revision:null},{url:"assets/index-gUEkvtk2.css",revision:null},{url:"assets/index-OevVVinZ.js",revision:null},{url:"assets/gsap-C0VCyXt8.js",revision:null},{url:"logo.svg",revision:"7a0cd5abc403c314cd73e7de38ff1a02"},{url:"manifest.webmanifest",revision:"092eaf22033525fe89a1ea46a94854c3"}],{}),e.cleanupOutdatedCaches(),e.registerRoute(new e.NavigationRoute(e.createHandlerBoundToURL("index.html"))),e.registerRoute(/\.(?:png|jpg|jpeg|webp|svg)$/,new e.CacheFirst({cacheName:"images",plugins:[new e.ExpirationPlugin({maxEntries:100,maxAgeSeconds:2592e3})]}),"GET")});
+/* RobloxBuddy: self-destructing service worker.
+   Replaces the old Jobnova PWA service worker: clears every cache,
+   unregisters itself and reloads open pages so visitors get the
+   fresh RobloxBuddy site (with the Golden Egg Runner game). */
+self.addEventListener('install', function (event) {
+  self.skipWaiting();
+});
+self.addEventListener('activate', function (event) {
+  event.waitUntil((async function () {
+    try {
+      var keys = await caches.keys();
+      await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    } catch (e) {}
+    try { await self.registration.unregister(); } catch (e) {}
+    try {
+      var clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach(function (client) {
+        if ('navigate' in client) client.navigate(client.url);
+      });
+    } catch (e) {}
+  })());
+});
+self.addEventListener('fetch', function (event) {
+  /* Always go to network; never serve stale cached pages. */
+  event.respondWith(fetch(event.request));
+});
