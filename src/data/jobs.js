@@ -1,0 +1,201 @@
+// ============================================================
+// JOBNOVA — JOBS DATA  (edit this ONE file to add daily jobs)
+// ------------------------------------------------------------
+// To add a real job: copy one object below, paste it at the
+// TOP of the `jobs` array, fill in the real details, set
+// `sample: false`, and put the employer's OFFICIAL apply URL
+// in `applyUrl`. Then rebuild:  npm run build
+//
+// Rules (Jobnova promise):
+//  - Only verified jobs from the employer's official source.
+//  - Always show salary, work permit info and deadline.
+//  - Never charge job seekers. No agent fees, ever.
+//  - Sample/demo jobs MUST keep `sample: true` so the site
+//    labels them SAMPLE and disables the Apply button.
+// ============================================================
+
+export const jobs = [
+  {
+    id: 'sample-malta-hotel-supervisor',
+    sample: true,
+    title: 'Hotel Supervisor',
+    company: 'Sample Company',
+    city: 'St. Julian’s',
+    country: 'Malta',
+    flag: '🇲🇹',
+    category: 'Hospitality',
+    type: 'Full-time',
+    salary: '€1,400 – €1,800 / month (sample)',
+    workPermit: 'Employer-supported Single Permit (sample)',
+    deadline: 'Sample deadline (countdown demo)',
+    posted: 'Sample listing',
+    description:
+      'Sample job card to show how a real Jobnova listing will look. A real listing here will describe the hotel, the department, shift pattern, accommodation or meals if offered, and exactly how to apply on the employer’s official website.',
+    requirements: [
+      '2+ years hotel / front-office or F&B supervision experience (sample)',
+      'Good spoken English; other languages are a plus (sample)',
+      'Valid passport and willingness to relocate (sample)',
+    ],
+    applyUrl: '',
+    salaryMin: 1400,
+    salaryMax: 1800,
+    salaryCurrency: '€',
+    postedDaysAgo: 1,
+    deadlineInDays: 14,
+    badges: ['Work Permit', 'Free Apply', 'Verified format'],
+  },
+  {
+    id: 'sample-greece-restaurant-supervisor',
+    sample: true,
+    title: 'Restaurant Supervisor',
+    company: 'Sample Company',
+    city: 'Rhodes',
+    country: 'Greece',
+    flag: '🇬🇷',
+    category: 'Hospitality',
+    type: 'Seasonal / Full-time',
+    salary: '€1,200 – €1,600 / month (sample)',
+    workPermit: 'Employer-supported work permit (sample)',
+    deadline: 'Sample deadline (countdown demo)',
+    posted: 'Sample listing',
+    description:
+      'Sample job card. Real Greece seasonal listings on Jobnova will state the season dates, staff housing and meals if provided, and link only to the hotel group’s official careers page.',
+    requirements: [
+      'Restaurant / F&B supervisor experience (sample)',
+      'Team leadership and guest-service skills (sample)',
+      'Ready for seasonal contract (sample)',
+    ],
+    applyUrl: '',
+    salaryMin: 1200,
+    salaryMax: 1600,
+    salaryCurrency: '€',
+    postedDaysAgo: 2,
+    deadlineInDays: 21,
+    badges: ['Work Permit', 'Free Apply', 'Seasonal'],
+  },
+  {
+    id: 'sample-croatia-seasonal-waiter',
+    sample: true,
+    title: 'Seasonal Waiter / Waitress',
+    company: 'Sample Company',
+    city: 'Istria',
+    country: 'Croatia',
+    flag: '🇭🇷',
+    category: 'Hospitality',
+    type: 'Seasonal',
+    salary: '€1,000 – €1,400 / month + tips (sample)',
+    workPermit: 'Seasonal work permit via employer (sample)',
+    deadline: 'Sample deadline (countdown demo)',
+    posted: 'Sample listing',
+    description:
+      'Sample job card. Real Croatia seasonal jobs will show contract length, accommodation, meals and the official application link, with a clear note on permit sponsorship.',
+    requirements: [
+      'Waiter / F&B service experience (sample)',
+      'Basic English for guest service (sample)',
+      'Available for the full season (sample)',
+    ],
+    applyUrl: '',
+    salaryMin: 1000,
+    salaryMax: 1400,
+    salaryCurrency: '€',
+    postedDaysAgo: 3,
+    deadlineInDays: 18,
+    badges: ['Work Permit', 'Tips', 'Free Apply'],
+  },
+  {
+    id: 'sample-germany-warehouse-worker',
+    sample: true,
+    title: 'Warehouse Worker',
+    company: 'Sample Company',
+    city: 'Berlin',
+    country: 'Germany',
+    flag: '🇩🇪',
+    category: 'Warehouse & Logistics',
+    type: 'Full-time',
+    salary: '€2,000 – €2,400 / month (sample)',
+    workPermit: 'Work visa / permit info in real listing (sample)',
+    deadline: 'Sample deadline (countdown demo)',
+    posted: 'Sample listing',
+    description:
+      'Sample job card. Real Germany listings will be checked against the employer’s official posting and will state language requirements honestly — many roles need German.',
+    requirements: [
+      'Warehouse / packing / forklift experience (sample)',
+      'Physically fit for shift work (sample)',
+      'Language level stated in real listing (sample)',
+    ],
+    applyUrl: '',
+    salaryMin: 2000,
+    salaryMax: 2400,
+    salaryCurrency: '€',
+    postedDaysAgo: 1,
+    deadlineInDays: 10,
+    badges: ['Free Apply', 'Full-time'],
+  },
+  {
+    id: 'sample-saudi-restaurant-shift-manager',
+    sample: true,
+    title: 'Restaurant Shift Manager',
+    company: 'Sample Company',
+    city: 'Riyadh',
+    country: 'Saudi Arabia',
+    flag: '🇸🇦',
+    category: 'Hospitality',
+    type: 'Full-time',
+    salary: 'SAR 4,000 – 6,000 / month (sample)',
+    workPermit: 'Employer-sponsored work visa / Iqama (sample)',
+    deadline: 'Sample deadline (countdown demo)',
+    posted: 'Sample listing',
+    description:
+      'Sample job card. Real Gulf listings will state salary, housing/transport allowances, duty meals and visa sponsorship clearly, with the official apply link.',
+    requirements: [
+      'QSR / restaurant shift-management experience (sample)',
+      'English + Arabic basics are a plus (sample)',
+      'Food-safety knowledge (sample)',
+    ],
+    applyUrl: '',
+    salaryMin: 4000,
+    salaryMax: 6000,
+    salaryCurrency: 'SAR',
+    postedDaysAgo: 4,
+    deadlineInDays: 25,
+    badges: ['Work Visa', 'Free Apply'],
+  },
+  {
+    id: 'sample-uae-hotel-receptionist',
+    sample: true,
+    title: 'Hotel Receptionist',
+    company: 'Sample Company',
+    city: 'Dubai',
+    country: 'UAE',
+    flag: '🇦🇪',
+    category: 'Hospitality',
+    type: 'Full-time',
+    salary: 'AED 2,500 – 3,500 / month (sample)',
+    workPermit: 'Employer-sponsored work visa (sample)',
+    deadline: 'Sample deadline (countdown demo)',
+    posted: 'Sample listing',
+    description:
+      'Sample job card. Real UAE hotel listings on Jobnova will include accommodation/transport details if offered and link only to the hotel’s official careers page.',
+    requirements: [
+      'Front-desk / customer-service experience (sample)',
+      'Good spoken English (sample)',
+      'Computer / PMS basics (sample)',
+    ],
+    applyUrl: '',
+    salaryMin: 2500,
+    salaryMax: 3500,
+    salaryCurrency: 'AED',
+    postedDaysAgo: 5,
+    deadlineInDays: 16,
+    badges: ['Work Visa', 'Free Apply'],
+  },
+]
+
+export const countries = [
+  { name: 'Malta', flag: '🇲🇹', note: 'Hotels & hospitality' },
+  { name: 'Greece', flag: '🇬🇷', note: 'Seasonal hotel & restaurant jobs' },
+  { name: 'Croatia', flag: '🇭🇷', note: 'Seasonal tourism jobs' },
+  { name: 'Germany', flag: '🇩🇪', note: 'Warehouse, hospitality & more' },
+  { name: 'Saudi Arabia', flag: '🇸🇦', note: 'Restaurants & hotels' },
+  { name: 'UAE', flag: '🇦🇪', note: 'Hotels & customer service' },
+]
